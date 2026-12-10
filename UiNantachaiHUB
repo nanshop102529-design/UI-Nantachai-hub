@@ -1,0 +1,203 @@
+
+-- NANTACHAI HUB | Premium UI
+-- UI Template Only
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local UIS = game:GetService("UserInputService")
+
+local Player = Players.LocalPlayer
+local Parent = (gethui and gethui()) or Player:WaitForChild("PlayerGui")
+
+local Old = Parent:FindFirstChild("NANTACHAI_HUB")
+if Old then Old:Destroy() end
+
+local Gui = Instance.new("ScreenGui")
+Gui.Name = "NANTACHAI_HUB"
+Gui.ResetOnSpawn = false
+Gui.Parent = Parent
+
+local Main = Instance.new("Frame")
+Main.Size = UDim2.fromOffset(540, 340)
+Main.Position = UDim2.new(0.5, -270, 0.5, -170)
+Main.BackgroundColor3 = Color3.fromRGB(15, 19, 35)
+Main.BorderSizePixel = 0
+Main.Parent = Gui
+
+Instance.new("UICorner", Main).CornerRadius = UDim.new(0, 14)
+
+local Stroke = Instance.new("UIStroke", Main)
+Stroke.Color = Color3.fromRGB(65, 125, 255)
+Stroke.Thickness = 1.5
+
+local Header = Instance.new("Frame")
+Header.Size = UDim2.new(1, 0, 0, 55)
+Header.BackgroundColor3 = Color3.fromRGB(25, 35, 65)
+Header.BorderSizePixel = 0
+Header.Parent = Main
+Instance.new("UICorner", Header).CornerRadius = UDim.new(0, 14)
+
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, -110, 1, 0)
+Title.Position = UDim2.fromOffset(16, 0)
+Title.BackgroundTransparency = 1
+Title.Text = "NANTACHAI HUB"
+Title.TextColor3 = Color3.fromRGB(100, 180, 255)
+Title.Font = Enum.Font.GothamBold
+Title.TextSize = 19
+Title.TextXAlignment = Enum.TextXAlignment.Left
+Title.Parent = Header
+
+local Min = Instance.new("TextButton")
+Min.Size = UDim2.fromOffset(35, 32)
+Min.Position = UDim2.new(1, -82, 0, 11)
+Min.Text = "—"
+Min.TextSize = 20
+Min.BackgroundColor3 = Color3.fromRGB(55, 75, 130)
+Min.TextColor3 = Color3.new(1,1,1)
+Min.Parent = Header
+Instance.new("UICorner", Min).CornerRadius = UDim.new(0, 8)
+
+local Close = Instance.new("TextButton")
+Close.Size = UDim2.fromOffset(35, 32)
+Close.Position = UDim2.new(1, -42, 0, 11)
+Close.Text = "×"
+Close.TextSize = 22
+Close.BackgroundColor3 = Color3.fromRGB(180, 55, 85)
+Close.TextColor3 = Color3.new(1,1,1)
+Close.Parent = Header
+Instance.new("UICorner", Close).CornerRadius = UDim.new(0, 8)
+
+local Side = Instance.new("Frame")
+Side.Position = UDim2.fromOffset(10, 65)
+Side.Size = UDim2.new(0, 145, 1, -75)
+Side.BackgroundColor3 = Color3.fromRGB(21, 27, 48)
+Side.Parent = Main
+Instance.new("UICorner", Side).CornerRadius = UDim.new(0, 10)
+
+local Content = Instance.new("Frame")
+Content.Position = UDim2.fromOffset(165, 65)
+Content.Size = UDim2.new(1, -175, 1, -75)
+Content.BackgroundColor3 = Color3.fromRGB(21, 27, 48)
+Content.Parent = Main
+Instance.new("UICorner", Content).CornerRadius = UDim.new(0, 10)
+
+local function Label(parent, text, pos, size)
+    local L = Instance.new("TextLabel")
+    L.Position = pos
+    L.Size = size
+    L.BackgroundTransparency = 1
+    L.Text = text
+    L.TextColor3 = Color3.fromRGB(225,235,255)
+    L.Font = Enum.Font.GothamBold
+    L.TextSize = 16
+    L.TextXAlignment = Enum.TextXAlignment.Left
+    L.Parent = parent
+    return L
+end
+
+Label(Content, "WELCOME TO NANTACHAI HUB",
+    UDim2.fromOffset(15, 12), UDim2.new(1,-25,0,30))
+
+Label(Content, "Premium Script Interface",
+    UDim2.fromOffset(15, 42), UDim2.new(1,-25,0,25))
+
+local function Button(parent, text, y, callback)
+    local B = Instance.new("TextButton")
+    B.Position = UDim2.fromOffset(12, y)
+    B.Size = UDim2.new(1, -24, 0, 38)
+    B.BackgroundColor3 = Color3.fromRGB(39, 55, 95)
+    B.Text = text
+    B.TextColor3 = Color3.new(1,1,1)
+    B.TextSize = 14
+    B.Font = Enum.Font.GothamSemibold
+    B.Parent = parent
+    Instance.new("UICorner", B).CornerRadius = UDim.new(0, 8)
+    B.MouseButton1Click:Connect(callback)
+    return B
+end
+
+local function Toggle(text, y)
+    local enabled = false
+    local B = Button(Content, text .. " : OFF", y, function()
+        enabled = not enabled
+        B.Text = text .. (enabled and " : ON" or " : OFF")
+        B.BackgroundColor3 = enabled
+            and Color3.fromRGB(40, 115, 190)
+            or Color3.fromRGB(39, 55, 95)
+    end)
+end
+
+Toggle("Feature 01", 85)
+Toggle("Feature 02", 133)
+Toggle("Feature 03", 181)
+
+local Tabs = {"HOME", "FARM", "SETTINGS"}
+
+for i, name in ipairs(Tabs) do
+    Button(Side, name, 12 + (i-1)*48, function()
+        Label(Content, name .. " MENU",
+            UDim2.fromOffset(15, 12),
+            UDim2.new(1,-25,0,30))
+    end)
+end
+
+local Mini = Instance.new("TextButton")
+Mini.Size = UDim2.fromOffset(55, 55)
+Mini.Position = UDim2.new(0, 15, 0.5, 0)
+Mini.BackgroundColor3 = Color3.fromRGB(35, 100, 200)
+Mini.Text = "NC"
+Mini.TextColor3 = Color3.new(1,1,1)
+Mini.Font = Enum.Font.GothamBold
+Mini.TextSize = 18
+Mini.Visible = false
+Mini.Parent = Gui
+Instance.new("UICorner", Mini).CornerRadius = UDim.new(1, 0)
+
+Min.MouseButton1Click:Connect(function()
+    Main.Visible = false
+    Mini.Visible = true
+end)
+
+Mini.MouseButton1Click:Connect(function()
+    Main.Visible = true
+    Mini.Visible = false
+end)
+
+Close.MouseButton1Click:Connect(function()
+    Gui:Destroy()
+end)
+
+-- Drag Window
+local dragging, dragStart, startPos
+
+Header.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1
+    or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = true
+        dragStart = input.Position
+        startPos = Main.Position
+    end
+end)
+
+UIS.InputChanged:Connect(function(input)
+    if dragging and (
+        input.UserInputType == Enum.UserInputType.MouseMovement
+        or input.UserInputType == Enum.UserInputType.Touch
+    ) then
+        local delta = input.Position - dragStart
+        Main.Position = UDim2.new(
+            startPos.X.Scale, startPos.X.Offset + delta.X,
+            startPos.Y.Scale, startPos.Y.Offset + delta.Y
+        )
+    end
+end)
+
+UIS.InputEnded:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1
+    or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = false
+    end
+end)
+
+print("NANTACHAI HUB LOADED!")
